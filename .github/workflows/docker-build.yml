@@ -1,0 +1,36 @@
+name: Docker Build CI
+
+# Trigger workflow
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+# Workflow permissions
+permissions:
+  contents: read
+
+jobs:
+  docker-build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Setup Docker Buildx
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Build Docker Image
+      - name: Build Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: ml-classifier:latest
