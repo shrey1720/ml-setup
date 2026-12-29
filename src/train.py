@@ -33,3 +33,5 @@ os.makedirs("models", exist_ok=True)
 joblib.dump(model, "models/iris_model.pkl")
 
 print("Model saved successfully!")
+
+print("Running ML application through CI/CD pipeline")
